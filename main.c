@@ -6,6 +6,7 @@ int main()
 {
     int choice;
     int bytes;
+    int start;
 
     initializeMemory();
 
@@ -13,27 +14,42 @@ int main()
     {
         printf("\n=====================================\n");
         printf("      Memory Visualizer v1.0\n");
-        printf("=====================================\n\n");
+        printf("=====================================\n");
 
         drawMemory();
 
-        printf("\n");
+        printf("Commands\n");
         printf("1. Allocate\n");
-        printf("2. Exit\n");
+        printf("2. Free\n");
+        printf("3. Exit\n");
 
         printf("\nChoice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
-            printf("How many bytes? ");
-            scanf("%d", &bytes);
+            case 1:
+                printf("How many bytes? ");
+                scanf("%d", &bytes);
+                allocateMemory(bytes);
+                break;
 
-            allocateMemory(bytes);
-        }
-        else if (choice == 2)
-        {
-            break;
+            case 2:
+                printf("Start index: ");
+                scanf("%d", &start);
+
+                printf("Size: ");
+                scanf("%d", &bytes);
+
+                freeMemory(start, bytes);
+                break;
+
+            case 3:
+                printf("\nGoodbye!\n");
+                return 0;
+
+            default:
+                printf("\nInvalid choice!\n");
         }
     }
 
